@@ -7,7 +7,7 @@ AGENTS.md[SG7S]: F:规定扫码组件的评审、生命周期边界和AOCI认知
 CHANGELOG.md[SV4T]: F:记录扫码组件各渠道解码、ROI与候选版本变更 | R:code:README.md | A:- | S:各渠道状态分别成立，统一候选不证明已发布
 LICENSE[SG3M]: F:声明Apache2.0许可的使用、分发、专利与免责条件 | R:- | A:- | S:-
 Package.swift[FV6T]: F:将iOS原生扫码Swift源码声明为iOS15起的SPM产品 | R:code:iosApp/Sources/GycScannerNative/QrCodeDecoder.swift,code:iosApp/Sources/GycScannerNative/ScannerPreviewView.swift | A:GycScannerNative | S:-
-README.md[SG7S]: F:说明图片解码、系统扫码与嵌入预览的三端安装和使用 | R:code:docs/接入指南.md,code:docs/功能与平台差异.md | A:QrCodeDecoder,ScannerModule,ScannerPreviewView | S:系统扫码页由平台管理，组件销毁只结束等待
+README.md[SG7S]: F:说明图片解码、系统扫码及嵌入预览的三端安装和使用 | R:code:docs/接入指南.md,code:docs/功能与平台差异.md | A:QrCodeDecoder,ScannerModule,ScannerPreviewView | S:1.0.4 HAR最低API20仍需ScanKit；系统扫码页由平台持有，组件销毁仅结束等待
 build.gradle.kts[FV6T]: F:配置共享插件、可覆盖组及候选版本并为所有Maven publication附许可 | R:code:gradle/libs.versions.toml,code:settings.gradle.kts | A:- | S:默认版本1.0.3，GROUP与VERSION环境变量可覆盖
 gradle.properties[FV4T]: F:配置AndroidX、Gradle堆及不可用Native目标处理 | R:- | A:- | S:-
 gradlew[EV4S]: F:解析Java环境和平台路径后启动Gradle Wrapper | R:code:gradle/wrapper/gradle-wrapper.properties | A:GradleWrapperMain | S:-
@@ -21,11 +21,11 @@ settings.gradle.kts[FV6T]: F:配置扫码插件与依赖仓库并注册core和Ku
 0.1.5远程发布验收.md[SV4T]: F:保留0.1.5的页面dispatcher取消修复及精确远程发布消费证据 | R:code:scanner-kuikly/src/commonMain/kotlin/io/github/gycrosskit/scanner/kuikly/ScannerModule.kt | A:- | S:历史回执不证明当前候选或真实ScanKit设备行为
 0.1.7-candidate-freeze.json[SV5S]: F:冻结0.1.7候选源码、Maven归档、Swift文件及验证来源身份 | R:code:docs/0.1.7-iOS-ROI候选.md | A:- | S:候选freeze保留原时点，不代表已创建Tag或完成公开发布
 0.1.7-iOS-ROI候选.md[SU6T]: F:说明iOS预览ROI就绪前首帧窗口修复、回归入口及边界 | R:code:iosApp/Sources/GycScannerNative/ScannerPreviewView.swift,code:tests/run-scanner-roi.py | A:- | S:有效ROI配置前关闭delegate结果入口，接受正面积交集，不借无效metadata timestamp推断帧时序
-功能与平台差异.md[SG7T]: F:维护三端解码、预览、ROI、反馈与系统扫码的能力矩阵及验证边界 | R:code:docs/接入指南.md,code:README.md | A:- | S:系统扫码Module仅OHOS，Android/iOS需core或Swift桥；32MiB边界、像素/dp/points/vp单位不可混同
+功能与平台差异.md[SG7T]: F:定义三端解码、预览、ROI、反馈及系统扫码的能力与验证边界 | R:code:docs/接入指南.md,code:README.md | A:- | S:系统扫码Module仅OHOS；HAR最低API20、目标API22；32MiB边界和像素/dp/points/vp单位分开
 发布验收-0.1.4.md[SV4T]: F:保留0.1.4发布源码、冻结归档、Maven/HAR及公开消费的历史证据 | R:code:README.md | A:- | S:-
 完整源码审查.md[SQ4T]: F:保存扫码生产源码、调用链与历史审查和未验收范围 | R:code:docs/开发与验证.md | A:- | S:-
 开发与验证.md[SV7T]: F:提供三端生产编译、行为回归、ROI及独立原生消费验证入口 | R:code:scripts/build.sh,code:tests/run-scanner-roi.py | A:- | S:日常compile只生产模块，历史Actions不代替当前准确SHA回执，UP-TO-DATE不算本轮执行
-接入指南.md[SG7S]: F:说明KMP、Swift、HAR安装及宿主相机预览、图片桥和Kuikly接线 | R:code:README.md,code:docs/功能与平台差异.md | A:- | S:宿主申请CAMERA并在前后台控制running，销毁永久释放；Android框尺寸px须density换算，SPM和HAR分别安装
+接入指南.md[SG7S]: F:说明KMP、Swift、HAR独立安装及宿主相机预览、图片桥和Kuikly接线 | R:code:README.md,code:docs/功能与平台差异.md | A:- | S:宿主申请CAMERA并按前后台控制running；销毁永久释放；Android框尺寸从px换算，OHOS设备需ScanKit
 跨端行为候选.md[SU5T]: F:记录三端KuiklyCompose预览Host与统一反馈的历史候选及后续发布边界 | R:code:scanner-kuikly/src/commonMain/kotlin/io/github/gycrosskit/scanner/kuikly/ScannerPreviewHost.kt | A:- | S:反馈默认关闭，启用宿主反馈时避免同时启用Android原生音效振动
 
 ===/Users/guoyang/.codex/worktrees/aoci-scanner/scanner/gradle/===
@@ -43,7 +43,7 @@ ScannerPreviewView.swift[LU8S]: F:用AVFoundation实现主线程预览控制、�
 app.json5[FV3T]: F:声明鸿蒙扫码工程bundle与展示资源 | R:code:ohos/build-profile.json5 | A:- | S:-
 
 ===/Users/guoyang/.codex/worktrees/aoci-scanner/scanner/ohos/===
-build-profile.json5[FV6T]: F:配置API22 HarmonyOS产品及ScannerNative模块 | R:code:ohos/scanner-native/build-profile.json5 | A:ScannerNative@default | S:target与compatible均为6.0.2(22)
+build-profile.json5[FV6T]: F:配置ScannerNative模块及HarmonyOS默认产品SDK版本 | R:code:ohos/scanner-native/build-profile.json5 | A:ScannerNative@default | S:目标6.0.2(22)，兼容6.0.0(20)
 hvigorfile.ts[FV4T]: F:将鸿蒙扫码工程接入Hvigor appTasks | R:code:ohos/build-profile.json5 | A:- | S:-
 oh-package.json5[FV3T]: F:声明鸿蒙根工程模型与空依赖 | R:- | A:- | S:-
 
@@ -51,14 +51,14 @@ oh-package.json5[FV3T]: F:声明鸿蒙根工程模型与空依赖 | R:- | A:- | 
 hvigor-config.json5[FV3T]: F:声明Hvigor模型版本与空执行配置 | R:- | A:- | S:-
 
 ===/Users/guoyang/.codex/worktrees/aoci-scanner/scanner/ohos/scanner-native/===
-CHANGELOG.md[SV4T]: F:记录HAR扫码能力、候选版本与历史更新 | R:code:ohos/scanner-native/README.md | A:- | S:-
+CHANGELOG.md[SV4T]: F:记录HAR扫码能力、独立版本及最低API调整 | R:code:ohos/scanner-native/README.md | A:- | S:-
 Index.ets[LE7T]: F:导出HAR系统扫码、图片解码、Module及嵌入预览入口 | R:code:ohos/scanner-native/src/main/ets/GycScanner.ets,code:ohos/scanner-native/src/main/ets/GycScannerModule.ets,code:ohos/scanner-native/src/main/ets/GycScannerPreviewView.ets | A:GycScanner,ScanResult,GycScannerModule,GycScannerPreviewView | S:-
 LICENSE[SG3M]: F:声明HAR的Apache2.0许可、专利与免责条件 | R:- | A:- | S:-
-README.md[SG5T]: F:说明API22 ScanKit原生包的私仓安装、页面调用和生命周期 | R:code:docs/接入指南.md | A:- | S:系统扫码无法主动关闭，dispose仅抑制迟到结果
+README.md[SG5T]: F:说明最低API20的ScanKit原生包精确安装及页面调用 | R:code:docs/接入指南.md | A:- | S:系统扫码无法主动关闭，dispose抑制迟到结果
 build-profile.json5[FV4T]: F:声明Scanner HAR的stageMode与HarmonyOS默认目标 | R:code:ohos/build-profile.json5 | A:- | S:-
 hvigorfile.ts[FV4T]: F:以harTasks编译原生扫码模块 | R:code:ohos/scanner-native/build-profile.json5 | A:- | S:-
 oh-package-lock.json5[FV5T]: F:锁定Renderer2.29.1的来源、完整性及本地native类型依赖 | R:code:ohos/scanner-native/oh-package.json5 | A:- | S:本地libkuikly类型解析在Renderer包内部，不是另一个业务runtime
-oh-package.json5[FV6T]: F:声明HAR包版本1.0.3、入口、许可及Renderer构建依赖 | R:code:ohos/scanner-native/Index.ets | A:@gycrosskit/scanner-native | S:构建Renderer固定2.29.1
+oh-package.json5[FV6T]: F:声明扫码HAR 1.0.4入口、许可及Renderer构建依赖 | R:code:ohos/scanner-native/Index.ets | A:@gycrosskit/scanner-native | S:HAR与Maven及Swift独立版本；编译Renderer固定2.29.1
 
 ===/Users/guoyang/.codex/worktrees/aoci-scanner/scanner/ohos/scanner-native/src/main/ets/===
 GycScanner.ets[IH8T]: F:封装ScanKit单路系统扫码与临时文件图片解码并返回原始文本状态 | R:code:ohos/scanner-native/src/main/ets/GycScannerModule.ets | A:GycScanner.scan,decode,dispose,ScanResult | S:图片限1到32MiB且循环处理短写，终态清临时文件；系统扫码并行busy，201拒绝与用户取消分开，dispose无法关闭系统页但屏蔽迟结果
