@@ -3,7 +3,7 @@
 ===/Users/guoyang/.codex/worktrees/aoci-scanner/scanner/===
 .gitattributes[FV5T]: F:约束文本检出为LF以保持AOCI字节指纹跨平台一致 | R:- | A:- | S:二进制由Git自动识别，不转换内容
 .gitignore[FV4T]: F:排除Gradle、Swift与鸿蒙产物缓存及本机MCP配置 | R:- | A:- | S:-
-AGENTS.md[SG7S]: F:规定扫码组件的评审、生命周期边界和AOCI认知维护合同 | R:code:docs/开发与验证.md | A:- | S:扫码返回原始文本，业务校验和导航归宿主；暂停销毁后不能交付旧结果或重启相机
+AGENTS.md[SG7T]: F:区分扫码自动评审与专项核查，约束预览、解码资源生命周期与 AOCI 维护 | R:code:docs/开发与验证.md | A:- | S:暂停或销毁后不能重启相机或交付旧结果，反馈失败不吞识别文本，文本业务校验与导航归宿主
 CHANGELOG.md[SV4T]: F:记录扫码组件各渠道解码、ROI与候选版本变更 | R:code:README.md | A:- | S:各渠道状态分别成立，统一候选不证明已发布
 LICENSE[SG3M]: F:声明Apache2.0许可的使用、分发、专利与免责条件 | R:- | A:- | S:-
 Package.swift[FV6T]: F:将iOS原生扫码Swift源码声明为iOS15起的SPM产品 | R:code:iosApp/Sources/GycScannerNative/QrCodeDecoder.swift,code:iosApp/Sources/GycScannerNative/ScannerPreviewView.swift | A:GycScannerNative | S:-
