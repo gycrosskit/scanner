@@ -1,11 +1,11 @@
 # @gycrosskit/scanner-native
 
-API 20 兼容 HAR 的私有 OHPM 候选版本为 `1.0.4`。Maven / Swift Package 复用 `1.0.1`；各渠道以对应版本回执为准。
+API 14 兼容 HAR 的私有 OHPM 候选版本为 `1.0.5`。发布状态以私有 OHPM 回执为准。
 
-HarmonyOS ScanKit 系统二维码扫码和图片解码。HAR 目标 API 22，最低兼容 API 20。
+HarmonyOS ScanKit 系统二维码扫码和图片解码。HAR 目标 API 22，最低兼容 API 14。
 
 ```sh
-ohpm install @gycrosskit/scanner-native@1.0.4
+ohpm install @gycrosskit/scanner-native@1.0.5
 ```
 
 ```typescript
