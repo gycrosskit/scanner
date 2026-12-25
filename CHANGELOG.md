@@ -1,5 +1,9 @@
 # 更新日志
 
+## 1.0.5
+
+- HarmonyOS HAR 候选（未发布）。最低兼容版本调整为 HarmonyOS 5.0.2（API 14），目标版本保持 API 22。
+
 ## 1.0.3（Maven / Swift Package 统一候选）
 
 - Maven 与 Swift Package 准备统一到既有 HAR/OHPM `1.0.3`，同步消费默认版本与安装示例。
