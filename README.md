@@ -4,7 +4,7 @@
 
 Kuikly 由宿主统一选择版本；组件构建基线、允许范围及消费验证边界见[功能与平台差异](docs/功能与平台差异.md#kuikly-版本与宿主选择)。 各渠道状态以精确发布记录为准，旧版本的接入与验收记录以对应 tag 为准。
 
-Maven 与 Swift Package 候选为 `1.0.3`，API 20 兼容 HAR／私有 OHPM 候选为 `1.0.4`。候选需分别完成构建及精确公开消费后再使用，不能代算设备验收。当前功能合同见[功能与平台差异](docs/功能与平台差异.md)。
+Maven 与 Swift Package 候选为 `1.0.3`，API 14 兼容 HAR／私有 OHPM 候选为 `1.0.5`。候选需分别完成构建及精确公开消费后再使用，不能代算设备验收。当前功能合同见[功能与平台差异](docs/功能与平台差异.md)。
 
 ## 当前功能与平台边界
 
@@ -28,7 +28,7 @@ Kuikly Compose `ScannerPreviewHost`（Android/iOS/OHOS）提供共用反馈入�
 | --- | --- | --- |
 | Android | KMP `scanner-core`，ZXing-C++ 图片解码、ZXing 原生预览 | API 24+ |
 | iOS | KMP 解码 bridge，或 Swift Package `GycScannerNative` | iOS 15+，Swift tools 5.9 |
-| HarmonyOS | 原生 HAR，或 `scanner-kuikly` + HAR | HAR 目标 API 22，最低兼容 API 20；需要设备提供 ScanKit |
+| HarmonyOS | 原生 HAR，或 `scanner-kuikly` + HAR | HAR 目标 API 22，最低兼容 API 14；需要设备提供 ScanKit |
 
 Android/iOS/HarmonyOS 提供嵌入式预览；HarmonyOS 另提供系统扫码页。纯 OpenHarmony 设备不保证有 ScanKit，失败返回 `failed`。KMP 使用 Kotlin `2.2.21-1.0.0`，Kuikly 使用 `2.29.1-2.0.21-ohos`；OHOS 工具链配置见接入指南。
 
@@ -70,7 +70,7 @@ iOS 在 Xcode 的 Package Dependencies 添加 `https://github.com/gycrosskit/sca
 HarmonyOS 原生包独立安装：
 
 ```sh
-ohpm install @gycrosskit/scanner-native@1.0.4
+ohpm install @gycrosskit/scanner-native@1.0.5
 ```
 
 2026-10-07 官方公共 Registry metadata 已包含精确版本 `0.1.3`（当时预览 UI 所需 HAR）；全新 cache 的精确 Registry 下载/安装仍在独立验证中。历史验收中 NOTFOUND 是对应时间的记录。
